@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft DL Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Draft <span>DL</span> Checker</h1>
+    <div class="date-control">
+      <label>Data de referência</label>
+      <input type="date" id="ref-date">
+      <button class="btn-today" id="btn-today">Hoje</button>
+    </div>
+  </header>
+
+  <div class="drop-zone-row">
+    <div class="drop-zone" id="zone-am">
+      <input type="file" id="file-am" accept=".xlsx,.xls,.csv">
+      <div class="drop-icon">🌎</div>
+      <div class="drop-label">AMERICAS</div>
+      <div class="drop-sub" id="label-am">arraste o arquivo aqui</div>
+    </div>
+    <div class="drop-zone" id="zone-eu">
+      <input type="file" id="file-eu" accept=".xlsx,.xls,.csv">
+      <div class="drop-icon">🌍</div>
+      <div class="drop-label">EUROPE</div>
+      <div class="drop-sub" id="label-eu">arraste o arquivo aqui</div>
+    </div>
+  </div>
+
+  <button id="btn-run" disabled>Analisar Draft DLs</button>
+
+  <div id="error-area"></div>
+  <div id="results">
+    <div class="ref-date-label">Referência: <strong id="ref-date-display"></strong></div>
+    <div class="results-header">
+      <div class="results-title">Navios com Draft DL</div>
+      <div class="results-actions">
+        <span class="count-badge" id="count-badge"></span>
+        <button id="copy-btn">⎘ copiar lista</button>
+      </div>
+    </div>
+    <div id="results-body"></div>
+  </div>
+</body>
+</html>
